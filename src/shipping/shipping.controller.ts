@@ -24,6 +24,6 @@ export class  ShippingController {
     if ( !zone || zone.trim() === ''|| !Number.isNaN(Number((zone))) ) {
       throw new BadRequestException('zone ต้องเป็นตัวอักษร');
     }
-    return { value: numweight, zone, baseFee: basefee( numweight ),zoneFee: this.shippingService.getZoneFee(zone),total: this.shippingService.convert(numweight, zone) };
+    return { weight : numweight, zone, baseFee: basefee( numweight ),zoneFee: this.shippingService.getZoneFee(zone),total: this.shippingService.convert(numweight, zone) };
   }
 }
